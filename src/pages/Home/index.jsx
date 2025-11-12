@@ -1,38 +1,49 @@
+import { useEffect, useState, useRef } from 'react'
 import './style.css'
 import Trash from '../../assets/trash.svg'
+import api from '../../services/api'
 
 function Home() {
+  const [users, setUsers] = useState([])
 
-  const users = [
-    {
-      id: 'asdsad-123123',
-      name: 'João Silva',
-      age: 30,
-      email: 'joao@email.com',
-    },
-    {
-      id: 'asdsad-456456',
-      name: 'Maria Souza',
-      age: 25,
-      email: 'maria@email.com',
-    },
-    {
-      id: 'asdsad-789789',
-      name: 'Pedro Oliveira',
-      age: 28,
-      email: 'pedro@email.com',
-    },
-  ]
+  const inputName = useRef()
+  const inputAge = useRef()
+  const inputEmail = useRef()
+
+  async function getUsers() {
+    const response = await api.get('/users')
+    setUsers(response.data)
+  }
+
+  async function createUsers() {
+    await api.post('/users', {
+      name: inputName.current.value,
+      age: Number(inputAge.current.value),
+      email: inputEmail.current.value
+    })
+
+    getUsers()
+  }
+
+  async function deleteUsers(id) {
+    await api.delete(`/users/${id}`)
+
+    getUsers()
+  }
+
+  useEffect(() => {
+    getUsers()
+  }, [])
 
   return (
 
     <div className="container">
       <form>
         <h1>Cadastro de Usuários</h1>
-        <input name="name" type="text" placeholder="Nome" />
-        <input name="age" type="number" placeholder="Idade" />
-        <input name="email" type="email" placeholder="Email" />
-        <button type="button">Cadastrar</button>
+        <input name="name" type="text" placeholder="Nome" ref={inputName} />
+        <input name="age" type="number" placeholder="Idade" ref={inputAge} />
+        <input name="email" type="email" placeholder="Email" ref={inputEmail} />
+        <button type="button" onClick={createUsers}>Cadastrar</button>
       </form>
 
       {users.map(user => (
@@ -42,7 +53,7 @@ function Home() {
             <p>Idade: <span>{user.age}</span></p>
             <p>Email: <span>{user.email}</span></p>
           </div>
-          <button>
+          <button onClick={() => deleteUsers(user.id)}>
             <img src={Trash} />
           </button>
         </div>

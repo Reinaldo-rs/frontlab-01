@@ -1,16 +1,39 @@
-# React + Vite
+# frontlab-01
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Primeiro experimento do meu Laboratório de Frontends: aplicação web em **React + Vite** construída para praticar componentização, organização de páginas e consumo de API.
 
-Currently, two official plugins are available:
+## O que faz
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- SPA em React 19 com Vite 7, estrutura organizada em `src/pages` (página `Home`) e `src/services`.
+- Camada de serviço de API com **Axios** (`src/services/api.js`), preparada para consumir o backend do laboratório ([backlab-01](https://github.com/Reinaldo-rs/backlab-01)).
+- ESLint configurado com plugins de React Hooks e React Refresh.
 
-## React Compiler
+> Status: projeto de estudo em evolução, par do backlab-01 no meu laboratório full-stack.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the ESLint configuration
+React · Vite · Axios · ESLint
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Como rodar
+
+Pré-requisitos: Node.js.
+
+```bash
+npm install
+npm run dev
+```
+
+O Vite sobe o servidor de desenvolvimento e mostra a URL local no terminal.
+
+## Scripts
+
+| Comando | Descrição |
+| --- | --- |
+| `npm run dev` | Servidor de desenvolvimento (Vite) |
+| `npm run build` | Build de produção |
+| `npm run preview` | Pré-visualiza o build |
+| `npm run lint` | ESLint no projeto |
+
+## Licença
+
+MIT — veja [LICENSE](LICENSE).
